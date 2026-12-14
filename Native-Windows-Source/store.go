@@ -15,7 +15,7 @@ import (
 
 const (
 	appName    = "KeyClick Tracker"
-	appVersion = "2.6.0"
+	appVersion = "2.6.1"
 	// The data folder keeps the original name on purpose: users upgrading from
 	// KeyScope 1.x keep their existing activity.json without any migration.
 	dataFolderName = "KeyScope"
@@ -651,7 +651,25 @@ func copyFile(src, dst string) error {
 	if err != nil {
 		return err
 	}
-	return os.WriteFile(dst, b, 0600)
+	return writeFileSynced(dst, b)
+}
+
+// writeFileSynced writes b to path and forces it to the disk before returning. Without the
+// flush a power cut or forced restart could leave a file of the right length holding only zero
+// bytes, which happened to activity.json on 2026-12-10 and 2026-12-14 (fixed in v2.6.1).
+func writeFileSynced(path string, b []byte) error {
+	f, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0600)
+	if err != nil {
+		return err
+	}
+	_, err = f.Write(b)
+	if err == nil {
+		err = f.Sync()
+	}
+	if cerr := f.Close(); err == nil {
+		err = cerr
+	}
+	return err
 }
 
 // backupNow copies the data file to a new, clearly named file. It never
@@ -671,18 +689,25 @@ func backupNow(label string) (string, error) {
 	return dst, copyFile(dataPath, dst)
 }
 
+// latestBackup returns the most recently written backup that can be read. It goes by the
+// file's time, never by its name: by name "activity-pre-KeyClickTracker-..." (the very first
+// backup) sorted after every newer one and was restored instead of them (fixed in v2.6.1).
 func latestBackup() string {
 	es, err := os.ReadDir(backupDir())
 	if err != nil {
 		return ""
 	}
 	var names []string
+	written := map[string]time.Time{}
 	for _, e := range es {
 		if !e.IsDir() && strings.HasSuffix(e.Name(), ".json") {
-			names = append(names, e.Name())
+			if info, err := e.Info(); err == nil {
+				names = append(names, e.Name())
+				written[e.Name()] = info.ModTime()
+			}
 		}
 	}
-	sort.Strings(names)
+	sort.Slice(names, func(i, j int) bool { return written[names[i]].Before(written[names[j]]) })
 	for i := len(names) - 1; i >= 0; i-- {
 		b, err := os.ReadFile(filepath.Join(backupDir(), names[i]))
 		var probe Store
@@ -703,12 +728,16 @@ func loadStore() {
 		if e := json.Unmarshal(b, &tmp); e != nil {
 			// Corrupt file: keep it for inspection, never overwrite it silently.
 			aside := dataPath + ".corrupt-" + nowStamp()
-			_ = os.WriteFile(aside, b, 0600)
+			_ = writeFileSynced(aside, b)
 			logLine("activity.json unreadable (" + e.Error() + "); preserved as " + aside)
 			if lb := latestBackup(); lb != "" {
 				if bb, e2 := os.ReadFile(lb); e2 == nil && json.Unmarshal(bb, &tmp) == nil {
 					logLine("restored from backup " + lb)
 					store = tmp
+					// replace the damaged file at once, so no backup is made from it
+					if e3 := writeFileSynced(dataPath, bb); e3 != nil {
+						logLine("could not rewrite activity.json: " + e3.Error())
+					}
 				}
 			}
 		} else {
@@ -774,7 +803,7 @@ func saveStore() error {
 		return err
 	}
 	tmp := dataPath + ".tmp"
-	if err = os.WriteFile(tmp, b, 0600); err != nil {
+	if err = writeFileSynced(tmp, b); err != nil {
 		return err
 	}
 	if err = os.Rename(tmp, dataPath); err != nil { // atomic replace on Windows

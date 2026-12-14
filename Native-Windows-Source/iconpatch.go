@@ -204,6 +204,43 @@ func exeIconPending() bool {
 	return iconPending(want, m, ok, same)
 }
 
+// autoApplyExeIcon writes the chosen logo into the program file again after an update or a
+// reinstall (v2.6.1). The new file carries the default icon, so the taskbar and Start menu showed
+// a different logo from the tray. It restarts the app once per program file: the attempt is noted
+// first, so a file that cannot be changed never causes a restart loop.
+func autoApplyExeIcon() {
+	if testCopy() || !exeIconPending() {
+		return
+	}
+	exe, err := os.Executable()
+	if err != nil {
+		return
+	}
+	st, err := os.Stat(exe)
+	if err != nil {
+		return
+	}
+	storeMu.RLock()
+	want := store.Settings.AppLogo
+	storeMu.RUnlock()
+	if !noteIconAttempt(filepath.Join(dataDir, "exe-icon-tried.txt"), exeIconMarker{want, st.Size(), st.ModTime().UnixNano()}) {
+		return
+	}
+	if err := startHelperAndExit(true); err != nil {
+		logLine("could not re-apply the chosen logo to the program file: " + err.Error())
+	}
+}
+
+// noteIconAttempt records the attempt at path. It returns false when this exact attempt was
+// already made, or when it cannot be recorded.
+func noteIconAttempt(path string, m exeIconMarker) bool {
+	note := formatMarker(m)
+	if b, err := os.ReadFile(path); err == nil && string(b) == note {
+		return false
+	}
+	return writeFileSynced(path, []byte(note)) == nil
+}
+
 // ----------------------------------------------------------------- restart through a helper
 
 // startHelperAndExit copies this program to a temporary file, starts that copy as the helper and

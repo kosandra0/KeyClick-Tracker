@@ -1,6 +1,15 @@
 /* Update log shown in the app. Newest first. Add a new entry on every release. */
 window.KC_CHANGELOG = [
   {
+    version: '2.6.1', date: '2026-12-14', title: 'Your statistics survive a power cut',
+    intro: 'Fixes a serious fault that could bring back very old statistics after the PC lost power or restarted suddenly.',
+    items: [
+      ['fixed', 'If the statistics file was damaged, the app restored the oldest backup instead of the newest one. It now restores the newest backup that can be read.'],
+      ['fixed', 'After an update the taskbar and Start menu showed the default logo while the tray showed your chosen one. The app now writes your logo into the program again by itself; it restarts once to do it.'],
+      ['fixed', 'Saves and backups are now forced onto the disk, so a power cut or forced restart should no longer leave an empty statistics file.'],
+    ],
+  },
+  {
     version: '2.6.0', date: '2026-11-24', title: 'Scroll rate in the app and the floating box, and a flat live box fixed',
     intro: 'Adds how fast you scroll (scroll events per second, minute or hour), with a unit you choose in Settings. Also fixes a floating live box that could be dragged too small. Your statistics and settings are kept.',
     items: [

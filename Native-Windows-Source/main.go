@@ -1051,6 +1051,7 @@ func main() {
 		view.Dispatch(applyAppLogo) // v2.1.0: the chosen logo for the tray and window icon
 		view.Dispatch(syncOverlay) // show the live overlay at start-up if it was left enabled
 		view.Init("window.__KC_NATIVE = true;")
+		go func() { time.Sleep(3 * time.Second); autoApplyExeIcon() }() // v2.6.1: keep the taskbar logo after updates
 		view.Navigate(url)
 		go func() { time.Sleep(6 * time.Second); view.Dispatch(reveal) }() // safety net if the page never signals
 		view.Run()
