@@ -10,3 +10,10 @@ _tools/
 activity.json
 activity.json.tmp
 Backups/
+
+# Private planning and development records stay on the owner's PC
+MASTER_DEVELOPMENT.md
+DEVELOPMENT_STATUS.md
+*PLAN*.md
+*Plan*.md
+*BRIEF*.md
