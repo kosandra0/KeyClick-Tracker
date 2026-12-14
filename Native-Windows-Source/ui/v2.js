@@ -90,7 +90,7 @@
   }
   const logoCard = (id, label, cur) => `<button class="logo-card${cur === id ? ' active' : ''}" data-logo="${esc(id)}" title="${esc(label)}"><img src="${id ? '/ui/logos/' + encodeURIComponent(id) : '/ui/logo.png'}" alt=""><span>${esc(label)}</span></button>`;
   function logoPanel() {
-    return `<section class="panel section-gap" style="--i:5"><div class="panel-head"><div><div class="panel-title">App logo</div><div class="panel-hint">Choose the logo for the app, the tray icon, the taskbar, Task Manager and the Start menu. The app, the tray and the taskbar change at once. Task Manager and the Start menu change when the app restarts.</div></div></div><div id="v2-logo-note"></div><div id="v2-logos"><div class="muted">Loading logos…</div></div></section>`;
+    return `<section class="panel section-gap" style="--i:5"><div class="panel-head"><div><div class="panel-title">App logo</div><div class="panel-hint">Choose the logo for the app, the tray icon, the taskbar, Task Manager and the Start menu. The app, the tray, the taskbar, the Start menu and pinned shortcuts change at once. Task Manager changes when the app restarts.</div></div></div><div id="v2-logo-note"></div><div id="v2-logos"><div class="muted">Loading logos…</div></div></section>`;
   }
   /* Task Manager and the Start menu read the icon of the program file. Changing it needs the helper
      restart, so tell the person when the file still carries another logo. */
@@ -99,7 +99,7 @@
     let pending = false;
     try { pending = !!(await api('/api/logo/state')).pending; } catch (e) {}
     if (!pending) { box.innerHTML = ''; return; }
-    box.innerHTML = '<div class="setting-row"><div><div class="setting-title">Finish applying the logo</div><div class="setting-help">The app, the tray and the taskbar already show your logo. Task Manager and the Start menu read the icon of the program file, which changes when the app restarts. It takes a few seconds and your counts are saved first.</div></div><button class="btn primary" id="v2-logo-restart">Restart now</button></div>';
+    box.innerHTML = '<div class="setting-row"><div><div class="setting-title">Finish applying the logo</div><div class="setting-help">The app, the tray, the taskbar and your shortcuts already show your logo. Task Manager reads the icon of the program file, which changes when the app restarts. It takes a few seconds and your counts are saved first.</div></div><button class="btn primary" id="v2-logo-restart">Restart now</button></div>';
     $('#v2-logo-restart', box).onclick = async () => {
       toast('Restarting to apply the logo…');
       try { await api('/api/restart', { method: 'POST', body: JSON.stringify({ icon: true }) }); } catch (e) { toast('Could not restart: ' + e.message); }

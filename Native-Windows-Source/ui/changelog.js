@@ -1,6 +1,13 @@
 /* Update log shown in the app. Newest first. Add a new entry on every release. */
 window.KC_CHANGELOG = [
   {
+    version: '2.6.2', date: '2026-12-14', title: 'Your logo on the taskbar and Start menu, at once',
+    intro: 'Choosing a logo now changes the taskbar, the Start menu and pinned shortcuts straight away.',
+    items: [
+      ['fixed', 'Choosing a logo changed the tray icon but not a pinned taskbar button or the Start menu entry. They now change at once, without a restart.'],
+    ],
+  },
+  {
     version: '2.6.1', date: '2026-12-14', title: 'Your statistics survive a power cut',
     intro: 'Fixes a serious fault that could bring back very old statistics after the PC lost power or restarted suddenly.',
     items: [

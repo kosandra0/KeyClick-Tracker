@@ -6,18 +6,14 @@ _A quiet, private Windows app that counts your key presses, mouse clicks and scr
 
 **It only stores counts.** It never records what you type, where your cursor goes, or any text. Everything stays on your computer in `%LOCALAPPDATA%\KeyScope\activity.json`, and nothing is sent anywhere.
 
-## Latest release: 2.6.1
+## Latest release: 2.6.2
 
-**[Download KeyClick Tracker 2.6.1](https://github.com/kosandra0/KeyClick-Tracker/releases/tag/v2.6.1)**
+**[Download KeyClick Tracker 2.6.2](https://github.com/kosandra0/KeyClick-Tracker/releases/tag/v2.6.2)**
 
-**Please update.** Versions up to 2.6.0 could bring back very old statistics after a power cut or forced restart.
+- **Fixed: your logo reaches the taskbar and Start menu at once.** Choosing a logo now updates the Start menu entry and pinned and desktop shortcuts without a restart.
+- **Includes the important 2.6.1 fixes:** the newest backup is restored if the statistics file is damaged (older versions could restore the oldest), and saves are forced onto the disk. Please update from 2.6.0 or older.
 
-- **Fixed: the newest backup is restored.** If the statistics file is damaged, the app now restores the most recent readable backup. Before, it could restore the oldest one.
-- **Fixed: saves are forced onto the disk,** so a power cut should no longer leave an empty statistics file.
-- **Fixed: your chosen logo stays on the taskbar and Start menu after an update.** The app writes it into the program again by itself and restarts once.
-- If 2.6.0 already showed old statistics, your backups are still in `%LOCALAPPDATA%\KeyScope\Backups`. See *Your data* below.
-
-Earlier releases: [2.6.0](https://github.com/kosandra0/KeyClick-Tracker/releases/tag/v2.6.0) (scroll rate, live box fix), [2.5.0](https://github.com/kosandra0/KeyClick-Tracker/releases/tag/v2.5.0) (always opens as a real app, installs the WebView2 Runtime when missing), [2.4.0](https://github.com/kosandra0/KeyClick-Tracker/releases/tag/v2.4.0) (hold times, scroll sessions, Applications page), [2.3.0](https://github.com/kosandra0/KeyClick-Tracker/releases/tag/v2.3.0) (Windows and Alt shortcuts counted), [2.2.0](https://github.com/kosandra0/KeyClick-Tracker/releases/tag/v2.2.0) (Lite mode, logo everywhere), [2.1.0](https://github.com/kosandra0/KeyClick-Tracker/releases/tag/v2.1.0) (choose your app logo), [2.0.0](https://github.com/kosandra0/KeyClick-Tracker/releases/tag/v2.0.0) (tray menu, reminders, summaries, practice), [1.2.3](https://github.com/kosandra0/KeyClick-Tracker/releases/tag/v1.2.3) (live box stays on screen), [1.2.2](https://github.com/kosandra0/KeyClick-Tracker/releases/tag/v1.2.2) (administrator counting, sign-in start, setup program) and [1.2.0](https://github.com/kosandra0/KeyClick-Tracker/releases/tag/v1.2.0) (Analytics and live box themes).
+Earlier releases: [2.6.1](https://github.com/kosandra0/KeyClick-Tracker/releases/tag/v2.6.1) (statistics survive a power cut), [2.6.0](https://github.com/kosandra0/KeyClick-Tracker/releases/tag/v2.6.0) (scroll rate, live box fix), [2.5.0](https://github.com/kosandra0/KeyClick-Tracker/releases/tag/v2.5.0) (always opens as a real app, installs the WebView2 Runtime when missing), [2.4.0](https://github.com/kosandra0/KeyClick-Tracker/releases/tag/v2.4.0) (hold times, scroll sessions, Applications page), [2.3.0](https://github.com/kosandra0/KeyClick-Tracker/releases/tag/v2.3.0) (Windows and Alt shortcuts counted), [2.2.0](https://github.com/kosandra0/KeyClick-Tracker/releases/tag/v2.2.0) (Lite mode, logo everywhere), [2.1.0](https://github.com/kosandra0/KeyClick-Tracker/releases/tag/v2.1.0) (choose your app logo), [2.0.0](https://github.com/kosandra0/KeyClick-Tracker/releases/tag/v2.0.0) (tray menu, reminders, summaries, practice), [1.2.3](https://github.com/kosandra0/KeyClick-Tracker/releases/tag/v1.2.3) (live box stays on screen), [1.2.2](https://github.com/kosandra0/KeyClick-Tracker/releases/tag/v1.2.2) (administrator counting, sign-in start, setup program) and [1.2.0](https://github.com/kosandra0/KeyClick-Tracker/releases/tag/v1.2.0) (Analytics and live box themes).
 
 ## Download and install
 
@@ -37,7 +33,7 @@ Requirements: Windows 10 or 11, 64-bit. The app draws its window with the Micros
 **Check the download.** In PowerShell:
 
 ```powershell
-Get-FileHash .\KeyClick-Tracker-Setup-v2.6.1.exe -Algorithm SHA256
+Get-FileHash .\KeyClick-Tracker-Setup-v2.6.2.exe -Algorithm SHA256
 ```
 
 Compare the result with the checksum listed on the release page.
@@ -116,6 +112,7 @@ The build writes `installers\Setup\KeyClick-Tracker-Setup-vX.Y.Z.exe` and `insta
 
 | Version | Date | Highlights |
 |---|---|---|
+| 2.6.2 | 2026-12-14 | A chosen logo reaches the taskbar, Start menu and pinned shortcuts at once. |
 | 2.6.1 | 2026-12-14 | Fixes restoring the oldest backup after a damaged file, forces saves to disk, keeps your logo on the taskbar after updates. |
 | 2.6.0 | 2026-11-24 | Scroll rate (SPS, SPM, SPH) on the Speed page and in the floating live box, with a unit setting; the floating live box can no longer be dragged flat. |
 | 2.5.0 | 2026-11-22 | Always opens as a real app (no browser, no blank window); installs the WebView2 Runtime when missing; file version information. |

@@ -138,6 +138,7 @@ func applyAppLogo() {
 		return
 	}
 	appliedLogo = id
+	go syncShortcutIcons(id) // v2.6.2: Start menu, pinned and desktop shortcuts
 	if trayAdded {
 		nid := notifyIconData{Size: uint32(unsafe.Sizeof(notifyIconData{})), HWnd: hostHWND, ID: 1, Flags: nifIcon, Icon: small}
 		pShellNotifyIconW.Call(nimModify, uintptr(unsafe.Pointer(&nid)))
